@@ -9,7 +9,6 @@ private:
     int value;
 public:
     Piece();
-
     
     Piece(Coordinate pos, int value);
 
