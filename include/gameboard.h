@@ -12,6 +12,9 @@ private:
     const int boardSize;
 
     std::vector<std::vector<std::shared_ptr<Piece>>> data;
+
+
+    std::vector<Coordinate> findEmptySpots();
 public:
     GameBoard(int boardSize);
 

@@ -57,7 +57,7 @@ void GameBoard::print()
     }
 }
 
-int GameBoard::makeNewRandom()
+std::vector<Coordinate> GameBoard::findEmptySpots()
 {
     std::vector<Coordinate> emptySpots;
 
@@ -71,6 +71,13 @@ int GameBoard::makeNewRandom()
             }
         }
     }
+
+    return emptySpots;
+}
+
+int GameBoard::makeNewRandom()
+{
+    std::vector<Coordinate> emptySpots = findEmptySpots();
 
     if(emptySpots.size() == 0)
     {
