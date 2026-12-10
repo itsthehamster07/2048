@@ -24,6 +24,7 @@ add_executable(2048
     include/headertoendallheaders.h
     src/piece.cc
     include/gameboard.h
+    src/gameboard.cc
 )
 
 target_include_directories(2048 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)

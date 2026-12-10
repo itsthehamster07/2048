@@ -13,5 +13,7 @@ private:
 
     std::vector<std::vector<std::shared_ptr<Piece>>> data;
 public:
-    GameBoard();
+    GameBoard(int boardSize);
+
+    void print();
 };

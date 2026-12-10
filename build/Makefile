@@ -630,6 +630,30 @@ main.cc.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\2048.dir\build.make CMakeFiles/2048.dir/main.cc.s
 .PHONY : main.cc.s
 
+src/gameboard.obj: src/gameboard.cc.obj
+.PHONY : src/gameboard.obj
+
+# target to build an object file
+src/gameboard.cc.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\2048.dir\build.make CMakeFiles/2048.dir/src/gameboard.cc.obj
+.PHONY : src/gameboard.cc.obj
+
+src/gameboard.i: src/gameboard.cc.i
+.PHONY : src/gameboard.i
+
+# target to preprocess a source file
+src/gameboard.cc.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\2048.dir\build.make CMakeFiles/2048.dir/src/gameboard.cc.i
+.PHONY : src/gameboard.cc.i
+
+src/gameboard.s: src/gameboard.cc.s
+.PHONY : src/gameboard.s
+
+# target to generate assembly for a file
+src/gameboard.cc.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\2048.dir\build.make CMakeFiles/2048.dir/src/gameboard.cc.s
+.PHONY : src/gameboard.cc.s
+
 src/piece.obj: src/piece.cc.obj
 .PHONY : src/piece.obj
 
@@ -704,6 +728,9 @@ help:
 	@echo ... main.obj
 	@echo ... main.i
 	@echo ... main.s
+	@echo ... src/gameboard.obj
+	@echo ... src/gameboard.i
+	@echo ... src/gameboard.s
 	@echo ... src/piece.obj
 	@echo ... src/piece.i
 	@echo ... src/piece.s
