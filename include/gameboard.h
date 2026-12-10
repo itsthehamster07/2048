@@ -1,6 +1,6 @@
 #pragma once
 
-#include <array>
+#include <vector>
 #include <memory>
 
 #include "piece.h"
@@ -11,6 +11,7 @@ class GameBoard
 private:
     const int boardSize;
 
-    std::array<std::array<std::unique_ptr<Piece>, boardSize>, boardSize> data;
+    std::vector<std::vector<std::shared_ptr<Piece>>> data;
 public:
+    GameBoard();
 };
