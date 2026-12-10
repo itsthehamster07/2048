@@ -1,6 +1,7 @@
 #include <iostream>
 
 #include "gameboard.h"
+#include "constants.h"
 
 #include <cstdlib>
 #include <ctime>
@@ -11,7 +12,7 @@ int main()
 
     std::cout << "Hello, from 2048!\n";
 
-    GameBoard game = GameBoard(4);
+    GameBoard game = GameBoard(BOARD_SIZE);
 
     game.print();
 

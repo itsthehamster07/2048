@@ -25,6 +25,7 @@ add_executable(2048
     src/piece.cc
     include/gameboard.h
     src/gameboard.cc
+    include/constants.h
 )
 
 target_include_directories(2048 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)

@@ -1,4 +1,5 @@
 #include "gameboard.h"
+#include "constants.h"
 
 #include <iostream>
 #include <cstdlib>
@@ -89,7 +90,7 @@ int GameBoard::makeNewRandom()
     int valueToInsert = 1;
     bool keepRolling = true;
 
-    while(valueToInsert < 16 && keepRolling)
+    while(valueToInsert <= MAX_RANDOM && keepRolling)
     {
         valueToInsert <<= 1;
 
