@@ -17,8 +17,6 @@ GameBoard::GameBoard(int boardSize) :
         for(int column = 0; column < boardSize; ++column)
         {
             data[row].push_back(nullptr);
-
-            emptySpots.push_back(Coordinate(column, row));
         }
     }
 }
@@ -61,6 +59,19 @@ void GameBoard::print()
 
 int GameBoard::makeNewRandom()
 {
+    std::vector<Coordinate> emptySpots;
+
+    for(int row = 0; row < boardSize; ++row)
+    {
+        for(int column = 0; column < boardSize; ++column)
+        {
+            if(data[row][column] == nullptr)
+            {
+                emptySpots.push_back(Coordinate(column, row));
+            }
+        }
+    }
+
     if(emptySpots.size() == 0)
     {
         return 1;
@@ -71,7 +82,7 @@ int GameBoard::makeNewRandom()
     int valueToInsert = 1;
     bool keepRolling = true;
 
-    while(valueToInsert < 32 && keepRolling)
+    while(valueToInsert < 16 && keepRolling)
     {
         valueToInsert <<= 1;
 

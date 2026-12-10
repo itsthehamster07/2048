@@ -11,8 +11,6 @@ class GameBoard
 private:
     const int boardSize;
 
-    std::vector<Coordinate> emptySpots;
-
     std::vector<std::vector<std::shared_ptr<Piece>>> data;
 public:
     GameBoard(int boardSize);
