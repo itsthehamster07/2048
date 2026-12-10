@@ -1,0 +1,3 @@
+C:/Users/hamster07/Documents/vscode/raylibtests/2048/build/_deps/raylib-subbuild/CMakeFiles/raylib-populate.dir
+C:/Users/hamster07/Documents/vscode/raylibtests/2048/build/_deps/raylib-subbuild/CMakeFiles/edit_cache.dir
+C:/Users/hamster07/Documents/vscode/raylibtests/2048/build/_deps/raylib-subbuild/CMakeFiles/rebuild_cache.dir

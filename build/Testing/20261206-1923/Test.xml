@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="Win32-mingw32-make"
+	BuildStamp="20261206-1923-Experimental"
+	Name="dingus"
+	Generator="ctest-4.4.3"
+	CompilerName="C:/msys64/ucrt64/bin/c++.exe"
+	CompilerVersion="16.1.0"
+	OSName="Windows"
+	Hostname="dingus"
+	OSRelease="10.0.26200"
+	OSVersion="Windows 10"
+	OSPlatform="AMD64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="7"
+	ModelName=""
+	ProcessorCacheSize="-1"
+	NumberOfLogicalCPU="20"
+	NumberOfPhysicalCPU="14"
+	TotalVirtualMemory="2048"
+	TotalPhysicalMemory="32555"
+	LogicalProcessorsPerPhysical="1"
+	ProcessorClockFrequency="3500.000000"
+	>
+	<Testing>
+		<StartDateTime>Dec 10 11:44 Pacific Standard Time</StartDateTime>
+		<StartTestTime>1796931859</StartTestTime>
+		<TestList/>
+		<EndDateTime>Dec 10 11:44 Pacific Standard Time</EndDateTime>
+		<EndTestTime>1796931859</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>
