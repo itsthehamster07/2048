@@ -26,4 +26,6 @@ public:
     Coordinate makeNewRandom();
 
     int move(Directions direction);
+
+    bool full();
 };

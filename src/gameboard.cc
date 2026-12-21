@@ -4,7 +4,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <vector>
-#include <stack>
+#include <queue>
 
 GameBoard::GameBoard(int boardSize) :
     boardSize{boardSize},
@@ -126,7 +126,7 @@ int GameBoard::move(Directions direction)
 {
     //put each row/column into a stack, then remove to calculate combinations
 
-    std::stack<std::shared_ptr<Piece>> pieceStack;
+    std::queue<std::shared_ptr<Piece>> pieceQueue;
 
     Coordinate currentCoord = Coordinate(0, 0);
     
@@ -141,10 +141,11 @@ int GameBoard::move(Directions direction)
                 currentCoord = Coordinate(rowColRem, 0);
                 break;
             case Directions::Left:
-                currentCoord = Coordinate(0, boardSize - rowColRem);
+                currentCoord = Coordinate(0, boardSize - rowColRem - 1);
                 break;
             case Directions::Down:
-                currentCoord = Coordinate(boardSize - rowColRem, boardSize - 1);
+                currentCoord = 
+                    Coordinate(boardSize - rowColRem - 1, boardSize - 1);
                 break;
         }
 
@@ -154,7 +155,7 @@ int GameBoard::move(Directions direction)
         {
             if(data[currentCoord.y][currentCoord.x] != nullptr)
             {
-                pieceStack.push(data[currentCoord.y][currentCoord.x]);
+                pieceQueue.push(data[currentCoord.y][currentCoord.x]);
             }
 
             switch(direction)
@@ -174,8 +175,6 @@ int GameBoard::move(Directions direction)
             }
         }
 
-        currentCoord = getFirstCoordinateFromDir(direction);
-
         switch(direction)
         {
             case Directions::Right:
@@ -185,23 +184,36 @@ int GameBoard::move(Directions direction)
                 currentCoord = Coordinate(rowColRem, 0);
                 break;
             case Directions::Left:
-                currentCoord = Coordinate(0, boardSize - rowColRem);
+                currentCoord = Coordinate(0, boardSize - rowColRem - 1);
                 break;
             case Directions::Down:
-                currentCoord = Coordinate(boardSize - rowColRem, boardSize - 1);
+                currentCoord = 
+                    Coordinate(boardSize - rowColRem - 1, boardSize - 1);
                 break;
         }
 
         // replace the row or column
         for(int i = 0; i < boardSize; ++i)
         {   
-            if(pieceStack.empty())
+            if(pieceQueue.empty())
             {
                 data[currentCoord.y][currentCoord.x] = nullptr;
             } else
             {
-                data[currentCoord.y][currentCoord.x] = pieceStack.top();
-                pieceStack.pop();
+                int value = pieceQueue.front()->getValue();
+                data[currentCoord.y][currentCoord.x] = pieceQueue.front();
+                pieceQueue.pop();
+
+                if(!pieceQueue.empty() && 
+                    pieceQueue.front()->getValue() == value)
+                {
+                    data[currentCoord.y][currentCoord.x]->
+                        combine(pieceQueue.front());
+                    
+                    pieceQueue.pop();
+
+                    ++emptySpotCount;
+                }
             }
 
             switch(direction)
@@ -223,4 +235,9 @@ int GameBoard::move(Directions direction)
     }
 
     return 1;
+}
+
+bool GameBoard::full()
+{
+    return emptySpotCount == 0;
 }

@@ -6,6 +6,8 @@
 #include <cstdlib>
 #include <ctime>
 
+#include <string>
+
 int main()
 {
     std::srand(std::time(nullptr));
@@ -14,13 +16,38 @@ int main()
 
     GameBoard game = GameBoard(BOARD_SIZE);
 
-    game.print();
+    std::string userInput = "";
 
-    game.makeNewRandom();
+    // game.makeNewRandom();
+    // game.print();
+    // game.move(Directions::Left);
+    // game.print();
 
-    game.print();
+    while(userInput != "q")
+    {
+        game.makeNewRandom();
+        game.print();
+        getline(std::cin, userInput);
 
-    game.move(Directions::Right);
-
-    game.print();
+        if(userInput == "right")
+        {
+            game.move(Directions::Right);
+            continue;
+        }
+        if(userInput == "up")
+        {
+            game.move(Directions::Up);
+            continue;
+        }
+        if(userInput == "left")
+        {
+            game.move(Directions::Left);
+            continue;
+        }
+        if(userInput == "down")
+        {
+            game.move(Directions::Down);
+            continue;
+        }
+    }
 }

@@ -24,8 +24,8 @@ int Piece::getValue()
     return value;
 }
 
-int Piece::combine(Piece & otherPiece)
+int Piece::combine(std::shared_ptr<Piece> otherPiece)
 {
-    value += otherPiece.getValue();
+    value += otherPiece->getValue();
     return 0;
 }

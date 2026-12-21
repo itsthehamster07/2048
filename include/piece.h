@@ -1,6 +1,8 @@
 #pragma once
 #include "headertoendallheaders.h"
 
+#include <memory>
+
 class Piece
 {
 private:
@@ -16,5 +18,5 @@ public:
     
     int getValue();
 
-    int combine(Piece & otherPiece);
+    int combine(std::shared_ptr<Piece> otherPiece);
 };
