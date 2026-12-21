@@ -13,12 +13,17 @@ private:
 
     std::vector<std::vector<std::shared_ptr<Piece>>> data;
 
+    int emptySpotCount;
 
     std::vector<Coordinate> findEmptySpots();
+
+    Coordinate getFirstCoordinateFromDir(Directions direction);
 public:
     GameBoard(int boardSize);
 
     void print();
 
-    int makeNewRandom();
+    Coordinate makeNewRandom();
+
+    int move(Directions direction);
 };

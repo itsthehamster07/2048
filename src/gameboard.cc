@@ -4,9 +4,11 @@
 #include <iostream>
 #include <cstdlib>
 #include <vector>
+#include <stack>
 
 GameBoard::GameBoard(int boardSize) :
-    boardSize{boardSize}
+    boardSize{boardSize},
+    emptySpotCount{boardSize * boardSize}
 {
     data.reserve(boardSize);
 
@@ -76,28 +78,113 @@ std::vector<Coordinate> GameBoard::findEmptySpots()
     return emptySpots;
 }
 
-int GameBoard::makeNewRandom()
+Coordinate GameBoard::makeNewRandom()
 {
-    std::vector<Coordinate> emptySpots = findEmptySpots();
-
-    if(emptySpots.size() == 0)
+    if(emptySpotCount <= 0)
     {
-        return 1;
+        return Coordinate(-1, -1);
     }
+
+    std::vector<Coordinate> emptySpots = findEmptySpots();
 
     auto theCoord = emptySpots[std::rand() % emptySpots.size()];
 
     int valueToInsert = 1;
     bool keepRolling = true;
 
-    while(valueToInsert <= MAX_RANDOM && keepRolling)
+    while(valueToInsert < MAX_RANDOM && keepRolling)
     {
         valueToInsert <<= 1;
 
         keepRolling = std::rand() % 2;
     }
 
-    data[theCoord.y][theCoord.x] = std::make_shared<Piece>(theCoord, valueToInsert);
+    data[theCoord.y][theCoord.x] = 
+        std::make_shared<Piece>(theCoord, valueToInsert);
+    
+    --emptySpotCount;
 
-    return 0;
+    return theCoord;
+}
+
+Coordinate GameBoard::getFirstCoordinateFromDir(Directions direction)
+{
+    switch(direction)
+    {
+        case Directions::Right:
+            return Coordinate(boardSize - 1, 0);
+        case Directions::Up:
+            return Coordinate(0, 0);
+        case Directions::Left:
+            return Coordinate(0, 0);
+        case Directions::Down:
+            return Coordinate(0, boardSize - 1);
+    }
+}
+
+int GameBoard::move(Directions direction)
+{
+    //put each row/column into a stack, then remove to calculate combinations
+
+    std::stack<std::shared_ptr<Piece>> pieceStack;
+
+    Coordinate currentCoord = getFirstCoordinateFromDir(direction);
+
+    // add to the stack
+    for(int i = 0; i < boardSize; ++i)
+    {
+        if(data[currentCoord.y][currentCoord.x] != nullptr)
+        {
+            pieceStack.push(data[currentCoord.y][currentCoord.x]);
+        }
+
+        switch(direction)
+        {
+            case Directions::Right:
+                --currentCoord.x;
+                break;
+            case Directions::Up:
+                --currentCoord.y;
+                break;
+            case Directions::Left:
+                ++currentCoord.x;
+                break;
+            case Directions::Down:
+                ++currentCoord.y;
+                break;
+        }
+    }
+
+    currentCoord = getFirstCoordinateFromDir(direction);
+
+    // replace the row or column
+    for(int i = 0; i < boardSize; ++i)
+    {   
+        if(pieceStack.empty())
+        {
+            data[currentCoord.y][currentCoord.x] = nullptr;
+        } else
+        {
+            data[currentCoord.y][currentCoord.x] = pieceStack.top();
+            pieceStack.pop();
+        }
+
+        switch(direction)
+        {
+            case Directions::Right:
+                --currentCoord.x;
+                break;
+            case Directions::Up:
+                --currentCoord.y;
+                break;
+            case Directions::Left:
+                ++currentCoord.x;
+                break;
+            case Directions::Down:
+                ++currentCoord.y;
+                break;
+        }
+    }
+
+    return 1;
 }

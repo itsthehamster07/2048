@@ -19,4 +19,8 @@ int main()
     game.makeNewRandom();
 
     game.print();
+
+    game.move(Directions::Right);
+
+    game.print();
 }
