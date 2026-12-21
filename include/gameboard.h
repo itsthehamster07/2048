@@ -26,4 +26,6 @@ public:
     int move(Directions direction);
 
     bool full();
+
+    int size();
 };

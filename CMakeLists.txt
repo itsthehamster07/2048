@@ -21,6 +21,8 @@ add_executable(2048
     include/gameboard.h
     src/gameboard.cc
     include/constants.h
+    include/tuirunner.h
+    src/tuirunner.cc
 )
 
 target_include_directories(2048 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)

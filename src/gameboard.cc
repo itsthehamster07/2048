@@ -227,3 +227,8 @@ bool GameBoard::full()
 {
     return emptySpotCount == 0;
 }
+
+int GameBoard::size()
+{
+    return boardSize;
+}

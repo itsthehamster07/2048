@@ -2,6 +2,7 @@
 
 #include "gameboard.h"
 #include "constants.h"
+#include "tuirunner.h"
 
 #include <cstdlib>
 #include <ctime>
@@ -16,38 +17,7 @@ int main()
 
     GameBoard game = GameBoard(BOARD_SIZE);
 
-    std::string userInput = "";
+    TuiRunner runner;
 
-    // game.makeNewRandom();
-    // game.print();
-    // game.move(Directions::Left);
-    // game.print();
-
-    while(userInput != "q")
-    {
-        game.makeNewRandom();
-        game.print();
-        getline(std::cin, userInput);
-
-        if(userInput == "right")
-        {
-            game.move(Directions::Right);
-            continue;
-        }
-        if(userInput == "up")
-        {
-            game.move(Directions::Up);
-            continue;
-        }
-        if(userInput == "left")
-        {
-            game.move(Directions::Left);
-            continue;
-        }
-        if(userInput == "down")
-        {
-            game.move(Directions::Down);
-            continue;
-        }
-    }
+    runner.startLoop(&game);
 }
