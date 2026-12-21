@@ -16,8 +16,6 @@ private:
     int emptySpotCount;
 
     std::vector<Coordinate> findEmptySpots();
-
-    Coordinate getFirstCoordinateFromDir(Directions direction);
 public:
     GameBoard(int boardSize);
 

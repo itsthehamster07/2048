@@ -89,6 +89,7 @@ Coordinate GameBoard::makeNewRandom()
 
     auto theCoord = emptySpots[std::rand() % emptySpots.size()];
 
+    //flip a coin. if heads, value ^= 2 and roll again. 
     int valueToInsert = 1;
     bool keepRolling = true;
 
@@ -107,25 +108,8 @@ Coordinate GameBoard::makeNewRandom()
     return theCoord;
 }
 
-Coordinate GameBoard::getFirstCoordinateFromDir(Directions direction)
-{
-    switch(direction)
-    {
-        case Directions::Right:
-            return Coordinate(boardSize - 1, 0);
-        case Directions::Up:
-            return Coordinate(0, 0);
-        case Directions::Left:
-            return Coordinate(0, 0);
-        case Directions::Down:
-            return Coordinate(0, boardSize - 1);
-    }
-}
-
 int GameBoard::move(Directions direction)
 {
-    //put each row/column into a stack, then remove to calculate combinations
-
     std::queue<std::shared_ptr<Piece>> pieceQueue;
 
     Coordinate currentCoord = Coordinate(0, 0);
@@ -150,7 +134,7 @@ int GameBoard::move(Directions direction)
         }
 
 
-        // add to the stack
+        // add existing values to the queue
         for(int i = 0; i < boardSize; ++i)
         {
             if(data[currentCoord.y][currentCoord.x] != nullptr)
@@ -200,6 +184,8 @@ int GameBoard::move(Directions direction)
                 data[currentCoord.y][currentCoord.x] = nullptr;
             } else
             {
+                // Move the value to the new place. If next value is the same,
+                // combine them and remove it from the queue.
                 int value = pieceQueue.front()->getValue();
                 data[currentCoord.y][currentCoord.x] = pieceQueue.front();
                 pieceQueue.pop();
