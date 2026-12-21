@@ -128,61 +128,97 @@ int GameBoard::move(Directions direction)
 
     std::stack<std::shared_ptr<Piece>> pieceStack;
 
-    Coordinate currentCoord = getFirstCoordinateFromDir(direction);
-
-    // add to the stack
-    for(int i = 0; i < boardSize; ++i)
+    Coordinate currentCoord = Coordinate(0, 0);
+    
+    for(int rowColRem = 0; rowColRem < boardSize; ++rowColRem)
     {
-        if(data[currentCoord.y][currentCoord.x] != nullptr)
+        switch(direction)
         {
-            pieceStack.push(data[currentCoord.y][currentCoord.x]);
+            case Directions::Right:
+                currentCoord = Coordinate(boardSize - 1, rowColRem);
+                break;
+            case Directions::Up:
+                currentCoord = Coordinate(rowColRem, 0);
+                break;
+            case Directions::Left:
+                currentCoord = Coordinate(0, boardSize - rowColRem);
+                break;
+            case Directions::Down:
+                currentCoord = Coordinate(boardSize - rowColRem, boardSize - 1);
+                break;
         }
+
+
+        // add to the stack
+        for(int i = 0; i < boardSize; ++i)
+        {
+            if(data[currentCoord.y][currentCoord.x] != nullptr)
+            {
+                pieceStack.push(data[currentCoord.y][currentCoord.x]);
+            }
+
+            switch(direction)
+            {
+                case Directions::Right:
+                    --currentCoord.x;
+                    break;
+                case Directions::Up:
+                    ++currentCoord.y;
+                    break;
+                case Directions::Left:
+                    ++currentCoord.x;
+                    break;
+                case Directions::Down:
+                    --currentCoord.y;
+                    break;
+            }
+        }
+
+        currentCoord = getFirstCoordinateFromDir(direction);
 
         switch(direction)
         {
             case Directions::Right:
-                --currentCoord.x;
+                currentCoord = Coordinate(boardSize - 1, rowColRem);
                 break;
             case Directions::Up:
-                --currentCoord.y;
+                currentCoord = Coordinate(rowColRem, 0);
                 break;
             case Directions::Left:
-                ++currentCoord.x;
+                currentCoord = Coordinate(0, boardSize - rowColRem);
                 break;
             case Directions::Down:
-                ++currentCoord.y;
+                currentCoord = Coordinate(boardSize - rowColRem, boardSize - 1);
                 break;
         }
-    }
 
-    currentCoord = getFirstCoordinateFromDir(direction);
+        // replace the row or column
+        for(int i = 0; i < boardSize; ++i)
+        {   
+            if(pieceStack.empty())
+            {
+                data[currentCoord.y][currentCoord.x] = nullptr;
+            } else
+            {
+                data[currentCoord.y][currentCoord.x] = pieceStack.top();
+                pieceStack.pop();
+            }
 
-    // replace the row or column
-    for(int i = 0; i < boardSize; ++i)
-    {   
-        if(pieceStack.empty())
-        {
-            data[currentCoord.y][currentCoord.x] = nullptr;
-        } else
-        {
-            data[currentCoord.y][currentCoord.x] = pieceStack.top();
-            pieceStack.pop();
-        }
-
-        switch(direction)
-        {
-            case Directions::Right:
-                --currentCoord.x;
-                break;
-            case Directions::Up:
-                --currentCoord.y;
-                break;
-            case Directions::Left:
-                ++currentCoord.x;
-                break;
-            case Directions::Down:
-                ++currentCoord.y;
-                break;
+            switch(direction)
+            {
+                case Directions::Right:
+                    --currentCoord.x;
+                    break;
+                case Directions::Up:
+                    ++currentCoord.y;
+                    break;
+                case Directions::Left:
+                    ++currentCoord.x;
+                    break;
+                case Directions::Down:
+                    --currentCoord.y;
+                    break;
+            }
         }
     }
 
