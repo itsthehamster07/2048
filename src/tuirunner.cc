@@ -6,23 +6,27 @@
 #include <vector>
 #include <iostream>
 
+const std::unordered_map<char, Directions> TuiRunner::inputMap = 
+{
+    {'r', Directions::Right},
+    {'u', Directions::Up},
+    {'l', Directions::Left},
+    {'d', Directions::Down},
+};
+
+char TuiRunner::lowerFirstLetter(char input)
+{
+    if(input >= 'A' && input <= 'Z')
+    {
+        return input + 32;
+    } else
+    {
+        return input;
+    }
+}
+
 void TuiRunner::startLoop(GameBoard * game)
 {
-    std::vector<std::string> acceptableInputs = 
-    {
-        "q",
-        "Q",
-        "r",
-        "R",
-        "l",
-        "L",
-        "u",
-        "U",
-        "l",
-        "L",
-        "d",
-        "D"
-    };
     std::cout << "\x1b[2J\x1b[H"
         "Welcome to 2048!\n"
         "Press 'R', 'U', 'L', or 'D' to move right, up, left, or down "
@@ -32,48 +36,39 @@ void TuiRunner::startLoop(GameBoard * game)
     std::string userInput = "";
 
     game->makeNewRandom();
+    game->print();
     
-    while(userInput != "q" and userInput != "Q")
+    while(userInput[0] != 'q')
     {
         getline(std::cin, userInput);
 
-        for(auto it = acceptableInputs.begin(); 
-            it != acceptableInputs.end(); 
-            ++it)
-        {
-            if(userInput == *it)
-            {
-                break;
-            }
-        }
+        char firstLetter = lowerFirstLetter(userInput[0]);
 
+        if(inputMap.find(firstLetter) == inputMap.end())
+        {
+            std::cout << "Invalid input!" << std::endl;
+            continue;
+        }
+        
+        Directions specifiedDirection = inputMap.at(firstLetter);
+        
+        game->move(specifiedDirection);
+        game->makeNewRandom();
+
+        if(game->full())
+        {
+            endGame(game);
+            return;
+        }
 
         game->print();
-
-
-        if(userInput == "r" or userInput == "U")
-        {
-            game->move(Directions::Right);
-            game->makeNewRandom();
-            continue;
-        }
-        if(userInput == "u" or userInput == "U")
-        {
-            game->move(Directions::Up);
-            game->makeNewRandom();
-            continue;
-        }
-        if(userInput == "l" or userInput == "L")
-        {
-            game->move(Directions::Left);
-            game->makeNewRandom();
-            continue;
-        }
-        if(userInput == "d" or userInput == "D")
-        {
-            game->move(Directions::Down);
-            game->makeNewRandom();
-            continue;
-        }
+        continue;
     }
+}
+
+void TuiRunner::endGame(GameBoard * game)
+{
+    game->print();
+
+    std::cout << "Game over!" << std::endl;
 }
