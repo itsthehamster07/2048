@@ -27,5 +27,7 @@ public:
 
     bool full();
 
+    bool isGameOver();
+
     int size();
 };

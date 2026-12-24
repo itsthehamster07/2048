@@ -55,7 +55,7 @@ void TuiRunner::startLoop(GameBoard * game)
         game->move(specifiedDirection);
         game->makeNewRandom();
 
-        if(game->full())
+        if(game->isGameOver())
         {
             endGame(game);
             return;

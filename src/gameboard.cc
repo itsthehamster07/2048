@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <vector>
 #include <queue>
+#include <set>
 
 GameBoard::GameBoard(int boardSize) :
     boardSize{boardSize},
@@ -226,6 +227,66 @@ int GameBoard::move(Directions direction)
 bool GameBoard::full()
 {
     return emptySpotCount == 0;
+}
+
+bool GameBoard::isGameOver()
+{
+    if(!full())
+    {
+        return false;
+    }
+
+    std::set<std::shared_ptr<Piece>> visited;
+    std::queue<std::shared_ptr<Piece>> tilesToVisit;
+
+    tilesToVisit.push(data[0][0]);
+
+    std::shared_ptr<Piece> current;
+    std::vector<Coordinate> neighbors = {};
+
+    while(!tilesToVisit.empty())
+    {
+        current = tilesToVisit.front();
+        tilesToVisit.pop();
+        visited.insert(current);
+
+        Coordinate currCoord = current->getPos();
+
+        neighbors.push_back(Coordinate(currCoord.x, currCoord.y + 1));
+        neighbors.push_back(Coordinate(currCoord.x + 1, currCoord.y));
+        neighbors.push_back(Coordinate(currCoord.x, currCoord.y + 1));
+        neighbors.push_back(Coordinate(currCoord.x - 1, currCoord.y));
+
+
+        for(auto neighbor : neighbors)
+        {
+            if(
+                neighbor.x < 0 || 
+                neighbor.x >= boardSize || 
+                neighbor.y < 0 || 
+                neighbor.y >= boardSize ||
+                data[neighbor.y][neighbor.x] == nullptr)
+            {
+                continue;
+            }
+
+            auto thisNeighbor = data[neighbor.y][neighbor.x];
+
+            if(current->getValue() == thisNeighbor->getValue())
+            {
+                return false;
+            }
+
+            if(visited.find(thisNeighbor) == visited.end())
+            {
+                tilesToVisit.push(thisNeighbor);
+            }
+        }
+
+        neighbors.clear();
+    }
+
+    return true;
 }
 
 int GameBoard::size()
